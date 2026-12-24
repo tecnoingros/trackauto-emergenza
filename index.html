@@ -132,7 +132,8 @@
     var optAltroT = document.createElement('option');
     optAltroT.value = "ALTRO";
     optAltroT.textContent = "Altra targa (scrivi targa)";
-    targaSel.appendChild(optAltroT);
+    // Con l'elenco caricato si scelgono solo targhe note: le altre verrebbero rifiutate.
+    if (!(ELENCHI.veicoli || []).length) targaSel.appendChild(optAltroT);
 
     if (ELENCHI.aggiornato) {
       document.getElementById('info-elenchi').textContent =
@@ -227,7 +228,7 @@
 
     if (!targaVal) { err.textContent = "Seleziona il veicolo."; return; }
     if (targaVal === "ALTRO") {
-      targa = document.getElementById('targa-altro').value.trim().toUpperCase();
+      targa = document.getElementById('targa-altro').value.toUpperCase().replace(/[^A-Z0-9]/g, "");
       if (!targa) { err.textContent = "Scrivi la targa."; return; }
     } else {
       targa = targaVal;
