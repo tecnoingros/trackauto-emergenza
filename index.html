@@ -275,6 +275,8 @@
       "&body=" + encodeURIComponent(corpo);
 
     window.location.href = mailto;
+    // La firma vale per una sola registrazione: per la prossima va rifatta
+    setTimeout(clearFirma, 1500);
   }
 
   // Avvio
